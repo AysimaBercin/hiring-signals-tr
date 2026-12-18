@@ -1,0 +1,12 @@
+# API anahtarları ve gizli bilgiler
+.env
+
+# Ham ilan metinleri: ilanların telif hakkı yayınlayan şirkete ait,
+# bu yüzden GitHub'a sadece çıkarılmış alanları ve analiz sonuçlarını koyuyoruz
+data/raw/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/

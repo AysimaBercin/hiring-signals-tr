@@ -1,0 +1,16 @@
+Kaynak: https://ornek.com/ilan/12345
+Tarih: 2026-12-18
+---
+Junior Veri Analisti
+
+Şirketimizin İstanbul ofisinde, hibrit çalışma modeliyle görev alacak Junior Veri Analisti arıyoruz.
+
+Aradığımız nitelikler:
+- Üniversitelerin istatistik, bilgisayar mühendisliği veya ilgili bölümlerinden mezun
+- En az 1 yıl deneyim
+- SQL ve Python bilgisi
+- Power BI veya Tableau ile raporlama deneyimi
+- İyi derecede İngilizce
+
+Tercih sebebi:
+- Büyük dil modelleri (LLM) ile çalışmış olmak
