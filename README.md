@@ -8,6 +8,17 @@ Türkiye'deki veri analisti, veri bilimci, veri mühendisi ve yapay zekâ mühen
 
 > 🚧 Proje geliştirme aşamasında. Sonuçlar ilan toplama tamamlandığında eklenecek.
 
+<details>
+<summary><b>🇬🇧 English summary</b></summary>
+
+This project collects data analyst, data scientist, data engineer and AI engineer job postings from Turkey and uses a large language model (Claude, via structured outputs) to turn each free-text posting into a structured record: role, seniority, minimum years of experience, work mode, required and nice-to-have skills, and whether LLM / generative AI skills are mentioned.
+
+The goals are to answer questions about the Turkish data & AI job market (which skills are most requested, how much experience "junior" roles really ask for, how common LLM skills are) and to **measure how accurately the LLM extracts this information** by comparing its output against a hand-labelled sample.
+
+Raw postings are not published for copyright reasons; only the extracted fields and aggregate results are shared.
+
+</details>
+
 ## Araştırma soruları
 
 1. Veri ve AI ilanlarında en çok istenen teknik beceriler neler?
