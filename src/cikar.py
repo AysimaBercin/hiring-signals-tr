@@ -144,7 +144,7 @@ def main() -> None:
         }
         with CIKTI_JSONL.open("a", encoding="utf-8") as f:
             f.write(json.dumps(kayit, ensure_ascii=False) + "\n")
-        print(f"[{sira}] {yol.name}: {kayit['baslik']} ({kayit['seviye']})")
+        print(f"[{sira}] {yol.name}: {kayit['baslik']}")
 
     print(f"Kullanılan token: {toplam_girdi:,} girdi, {toplam_cikti:,} çıktı")
     if CIKTI_JSONL.exists():

@@ -12,12 +12,27 @@ Modelin ne kadar doğru çalıştığını ölçmek için bazı ilanların doğr
 | Sütun | Ne yazılır | İlanda yoksa |
 |---|---|---|
 | `rol_kategorisi` | veri_analisti, veri_bilimci, veri_muhendisi, ml_ai_muhendisi, is_zekasi, diger | diger |
-| `seviye` | stajyer, junior, mid, senior, lead | belirtilmemis |
+| `seviye` | stajyer, junior, mid, senior, lead (aşağıdaki kurala bak) | belirtilmemis |
 | `min_deneyim_yil` | En az yıl, sadece sayı. "3-5 yıl" için 3 | boş bırak |
 | `calisma_sekli` | uzaktan, hibrit, ofis | belirtilmemis |
 | `sehir` | Şehir adı: İstanbul | boş bırak |
 | `egitim` | lise, onlisans, lisans, yuksek_lisans, doktora (en düşük kabul edilen) | belirtilmemis |
-| `zorunlu_beceriler` | Virgülle ayır: Python, SQL, Power BI | boş bırak |
+| `zorunlu_beceriler` | Virgülle ayır: Python, SQL, Power BI. "En az biri" denen listelerde hepsini yaz | boş bırak |
 | `tercih_sebebi_beceriler` | "Tercih sebebi", "plus", "nice to have" denenler | boş bırak |
 | `llm_genai_geciyor_mu` | evet / hayır | hayır |
 | `ingilizce_isteniyor_mu` | evet / hayır. İlanın İngilizce yazılmış olması tek başına evet sayılmaz | hayır |
+
+## Seviye kuralı
+
+Yalnızca ilanda açıkça yazan seviyeyi işaretle, deneyim yılından tahmin etme. Yoksa "junior ilanlar kaç yıl istiyor?" sorusunun cevabını baştan biz belirlemiş oluruz.
+
+| Seviye | İlanda geçen ifade |
+|---|---|
+| stajyer | stajyer, intern |
+| junior | junior, yeni mezun, new graduate, uzman yardımcısı, assistant specialist |
+| mid | mid-level, orta seviye |
+| senior | senior, kıdemli |
+| lead | lead, lider, yönetici ya da ekip yönetimi görevi |
+| belirtilmemis | Sadece "uzman", "specialist" ya da "mühendis" yazıyorsa |
+
+`ilan_001`, `ilan_002` ve `ilan_003` ölçüme girmez, çünkü bu kurallar onların sonuçlarına bakılarak düzeltildi.

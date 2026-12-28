@@ -22,7 +22,15 @@ class IlanBilgisi(BaseModel):
         "diger",
     ] = Field(description="Pozisyonun en yakın olduğu rol")
 
-    seviye: Literal["stajyer", "junior", "mid", "senior", "lead", "belirtilmemis"]
+    seviye: Literal["stajyer", "junior", "mid", "senior", "lead", "belirtilmemis"] = Field(
+        description=(
+            "Yalnızca ilanda açıkça yazan seviye; deneyim yılından tahmin etme. "
+            "stajyer: stajyer, intern. junior: junior, yeni mezun, new graduate, uzman yardımcısı, assistant specialist. "
+            "mid: mid-level, orta seviye. senior: senior, kıdemli. "
+            "lead: lead, lider, yönetici, ya da ekip yönetimi görevi. "
+            "Sadece 'uzman', 'specialist' ya da 'mühendis' yazıyorsa belirtilmemis"
+        )
+    )
 
     min_deneyim_yil: Optional[int] = Field(
         description="İstenen en az deneyim yılı. İlanda sayı yoksa null"
@@ -37,7 +45,10 @@ class IlanBilgisi(BaseModel):
     ] = Field(description="İstenen en düşük eğitim seviyesi")
 
     zorunlu_beceriler: List[str] = Field(
-        description="Zorunlu teknik beceriler, kısa ve standart adlarla: Python, SQL, Power BI..."
+        description=(
+            "Zorunlu teknik beceriler, kısa ve standart adlarla: Python, SQL, Power BI... "
+            "'Şunlardan en az biri' denen listelerde sayılanların hepsini yaz"
+        )
     )
 
     tercih_sebebi_beceriler: List[str] = Field(

@@ -22,6 +22,9 @@ KOK = Path(__file__).resolve().parent.parent
 HAM_KLASOR = KOK / "data" / "raw"
 ETIKET_CSV = KOK / "data" / "etiketler" / "etiketler.csv"
 
+# Kurallar bu ilanların sonuçlarına bakılarak düzeltildi, ölçüme girerlerse sonuç iyimser çıkar
+DENEME_ILANLARI = {"ilan_001", "ilan_002", "ilan_003"}
+
 # Başlık ilandan aynen kopyalandığı için ölçülmez
 ALANLAR = [a for a in IlanBilgisi.model_fields if a != "baslik"]
 
@@ -35,7 +38,7 @@ def main() -> None:
     if ETIKET_CSV.exists():
         sys.exit(f"{ETIKET_CSV} zaten var. Emeğin silinmesin diye üzerine yazılmadı.")
 
-    idler = sorted(d.stem for d in HAM_KLASOR.glob("*.txt"))
+    idler = sorted(d.stem for d in HAM_KLASOR.glob("*.txt") if d.stem not in DENEME_ILANLARI)
     if not idler:
         sys.exit(f"{HAM_KLASOR} içinde ilan yok.")
     secilen = sorted(random.Random(secenekler.tohum).sample(idler, min(secenekler.adet, len(idler))))
