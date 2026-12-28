@@ -11,7 +11,7 @@ Etiketlenmiş 10 ilan, modelin çıktısıyla alan alan karşılaştırıldı.
 |---|---|---|---|
 | `rol_kategorisi` | 10/10 | %100 | %72 - %100 |
 | `seviye` | 9/10 | %90 | %60 - %98 |
-| `min_deneyim_yil` | 9/10 | %90 | %60 - %98 |
+| `min_deneyim_yil` | 10/10 | %100 | %72 - %100 |
 | `calisma_sekli` | 10/10 | %100 | %72 - %100 |
 | `sehir` | 10/10 | %100 | %72 - %100 |
 | `egitim` | 9/10 | %90 | %60 - %98 |
@@ -22,7 +22,7 @@ Etiketlenmiş 10 ilan, modelin çıktısıyla alan alan karşılaştırıldı.
 
 | Alan | Kesinlik | Duyarlılık | F1 | Modelin eklediği | Modelin kaçırdığı |
 |---|---|---|---|---|---|
-| `zorunlu_beceriler` | %87 | %87 | %87 | 16 | 15 |
+| `zorunlu_beceriler` | %86 | %88 | %87 | 17 | 14 |
 | `tercih_sebebi_beceriler` | %98 | %94 | %96 | 1 | 3 |
 
 Kesinlik: modelin yazdığı becerilerin kaçı doğru. Duyarlılık: ilandaki becerilerin kaçını buldu.
@@ -32,7 +32,6 @@ Kesinlik: modelin yazdığı becerilerin kaçı doğru. Duyarlılık: ilandaki b
 | İlan | Alan | Etiket | Model | Fark türü |
 |---|---|---|---|---|
 | ilan_016 | seviye | belirtilmemis | lead | ekleme |
-| ilan_043 | min_deneyim_yil | (boş) | 0 | ekleme |
 | ilan_016 | egitim | belirtilmemis | lisans | ekleme |
 
 Ekleme: etikette yok, model yazmış. Kaçırma: etikette var, model boş bırakmış. Karıştırma: ikisi de dolu ama farklı.

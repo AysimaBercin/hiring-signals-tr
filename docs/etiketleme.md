@@ -13,7 +13,7 @@ Modelin ne kadar doğru çalıştığını ölçmek için bazı ilanların doğr
 |---|---|---|
 | `rol_kategorisi` | veri_analisti, veri_bilimci, veri_muhendisi, ml_ai_muhendisi, is_zekasi, diger | diger |
 | `seviye` | stajyer, junior, mid, senior, lead (aşağıdaki kurala bak) | belirtilmemis |
-| `min_deneyim_yil` | En az yıl, sadece sayı. "3-5 yıl" için 3 | boş bırak |
+| `min_deneyim_yil` | En az yıl, sadece sayı. "3-5 yıl" için 3, "yeni mezun veya en fazla 2 yıl" için 0 | boş bırak |
 | `calisma_sekli` | uzaktan, hibrit, ofis | belirtilmemis |
 | `sehir` | İl adı: İstanbul (ilçe yazma) | boş bırak |
 | `egitim` | lise, onlisans, lisans, yuksek_lisans, doktora (en düşük kabul edilen) | belirtilmemis |
