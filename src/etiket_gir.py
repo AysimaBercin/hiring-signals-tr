@@ -18,15 +18,19 @@ from etiketle import ALANLAR, HAM_KLASOR
 from sema import IlanBilgisi
 
 SORULAR = {
-    "rol_kategorisi": "Hangi role en yakın?",
-    "seviye": "Seviye ilanda AÇIKÇA yazıyor mu? (yıldan tahmin etme)",
+    "rol_kategorisi": (
+        "Hangi role en yakın?\n"
+        "  analist: veriyi inceler, raporlar | bilimci: model kurar | mühendis: veri hattı, veri ambarı kurar\n"
+        "  ml_ai: yapay zekâ ürünü geliştirir | iş zekâsı: BI raporu ve paneli geliştirir"
+    ),
+    "seviye": "Seviye ilanda AÇIKÇA yazıyor mu? (yalnız 'uzman' yazıyorsa belirtilmemis)",
     "min_deneyim_yil": "En az kaç yıl deneyim? (sadece sayı, yoksa Enter)",
     "calisma_sekli": "Çalışma şekli?",
-    "sehir": "Hangi şehir? (yoksa Enter)",
+    "sehir": "Hangi şehir? (ilçe değil il: Ataşehir yerine İstanbul. Yoksa Enter)",
     "egitim": "Kabul edilen en düşük eğitim?",
     "zorunlu_beceriler": "Zorunlu teknik beceriler? (virgülle ayır, yoksa Enter)",
     "tercih_sebebi_beceriler": "Tercih sebebi / plus / preferred beceriler? (virgülle ayır, yoksa Enter)",
-    "llm_genai_geciyor_mu": "LLM, RAG, üretken yapay zekâ geçiyor mu?",
+    "llm_genai_geciyor_mu": "LLM, RAG, prompt, üretken yapay zekâ gibi kavramlar geçiyor mu?",
     "ingilizce_isteniyor_mu": "İngilizce açıkça isteniyor mu?",
 }
 

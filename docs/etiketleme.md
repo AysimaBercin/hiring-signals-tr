@@ -15,11 +15,11 @@ Modelin ne kadar doğru çalıştığını ölçmek için bazı ilanların doğr
 | `seviye` | stajyer, junior, mid, senior, lead (aşağıdaki kurala bak) | belirtilmemis |
 | `min_deneyim_yil` | En az yıl, sadece sayı. "3-5 yıl" için 3 | boş bırak |
 | `calisma_sekli` | uzaktan, hibrit, ofis | belirtilmemis |
-| `sehir` | Şehir adı: İstanbul | boş bırak |
+| `sehir` | İl adı: İstanbul (ilçe yazma) | boş bırak |
 | `egitim` | lise, onlisans, lisans, yuksek_lisans, doktora (en düşük kabul edilen) | belirtilmemis |
 | `zorunlu_beceriler` | Virgülle ayır: Python, SQL, Power BI. "En az biri" denen listelerde hepsini yaz | boş bırak |
 | `tercih_sebebi_beceriler` | "Tercih sebebi", "plus", "nice to have" denenler | boş bırak |
-| `llm_genai_geciyor_mu` | evet / hayır | hayır |
+| `llm_genai_geciyor_mu` | evet / hayır. LLM, RAG, prompt, üretken yapay zekâ gibi kavramlardan biri geçiyorsa evet | hayır |
 | `ingilizce_isteniyor_mu` | evet / hayır. İlanın İngilizce yazılmış olması tek başına evet sayılmaz | hayır |
 
 ## Seviye kuralı
