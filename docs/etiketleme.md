@@ -3,8 +3,8 @@
 Modelin ne kadar doğru çalıştığını ölçmek için bazı ilanların doğru cevabını elle yazıyoruz.
 
 1. `python src/etiketle.py` komutu rastgele 20 ilan seçip `data/etiketler/etiketler.csv` dosyasını hazırlar.
-2. Dosyayı Excel'de aç. Her satır için `data/raw/` klasöründeki ilanı oku ve doldur.
-3. Kaydederken türü değiştirme: **CSV UTF-8** kalsın.
+2. `python src/etiket_gir.py` ilanları sırayla açar ve soruları terminalde sorar.
+3. Her ilan bitince kaydedilir. `q` ile çıkıp sonra kaldığın yerden devam edebilirsin.
 4. `python src/degerlendir.py` raporu `reports/dogruluk.md` dosyasına yazar.
 
 **Modelin cevabına bakmadan doldur.** Önce ona bakarsan hatalarını doğru sanabilirsin.

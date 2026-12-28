@@ -76,3 +76,23 @@ def test_beceri_ilan_basina_bir_sayilir():
     tablo = pd.DataFrame({"zorunlu_beceriler": [["SQL", "sql"], ["SQL"]],
                           "tercih_sebebi_beceriler": [["SQL"], ["PowerBI"]]})
     assert analiz.beceri_say(tablo).to_dict() == {"SQL": 2, "Power BI": 1}
+
+
+def test_terminalden_etiket_girilir(tmp_path, monkeypatch):
+    import etiket_gir
+
+    yol = tmp_path / "e.csv"
+    yol.write_text("ilan_id;" + ";".join(etiket_gir.ALANLAR) + "\nilan_005" + ";" * 10 + "\nilan_009" + ";" * 10 + "\n",
+                   encoding="utf-8-sig")
+    monkeypatch.setattr(etiket_gir, "ETIKET_CSV", yol)
+    monkeypatch.setattr(etiket_gir.shutil, "which", lambda _: None)
+    # 9 ve "iki" geçersiz, yeniden sorulmalı; ikinci ilanda çıkılıyor
+    cevaplar = iter(["9", "1", "2", "iki", "", "1", "İstanbul", "3", "SQL, Python", "", "2", "1", "", "q"])
+    monkeypatch.setattr("builtins.input", lambda _="": next(cevaplar))
+    etiket_gir.main()
+
+    etiketler = d.etiketleri_oku(yol)
+    assert list(etiketler) == ["ilan_005"]
+    e = etiketler["ilan_005"]
+    assert (e["rol_kategorisi"], e["seviye"], e["min_deneyim_yil"]) == ("veri_analisti", "junior", None)
+    assert e["zorunlu_beceriler"] == ["SQL", "Python"] and e["llm_genai_geciyor_mu"] is False

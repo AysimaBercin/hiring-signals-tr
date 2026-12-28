@@ -58,6 +58,7 @@ setx ANTHROPIC_API_KEY "anahtarin"
 python src/cikar.py --limit 3   # önce 3 ilanla dene
 python src/cikar.py             # kalanları işle
 python src/etiketle.py          # elle etiketlenecek 20 ilanı seç
+python src/etiket_gir.py        # etiketleri soru soru doldur
 python src/degerlendir.py       # doğruluk raporu
 python src/analiz.py            # analiz ve grafikler
 ```
@@ -81,6 +82,7 @@ Etiketlerin nasıl doldurulacağı: [etiketleme rehberi](docs/etiketleme.md). Te
 │   ├── cikar.py            # LLM ile bilgi çıkarma
 │   ├── beceriler.py        # beceri adlarını tek biçime getirme
 │   ├── etiketle.py         # etiketleme tablosu hazırlama
+│   ├── etiket_gir.py       # etiketleri terminalde doldurma
 │   ├── degerlendir.py      # doğruluk ölçümü
 │   └── analiz.py           # analiz ve grafikler
 └── tests/
