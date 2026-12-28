@@ -3,7 +3,9 @@
 Çalıştırma:
     python src/degerlendir.py
 
-Girdi:  data/etiketler/etiketler.csv, data/processed/ilanlar.jsonl
+Girdi:  data/etiketler/etiketler.csv         -> elle yazılan etiketler
+        data/etiketler/etiketler_claude.csv  -> Claude Opus 5.6'nın yazdığı etiketler (varsa)
+        data/processed/ilanlar.jsonl
 Çıktı:  reports/dogruluk.md
 """
 
@@ -18,6 +20,7 @@ from sema import IlanBilgisi
 
 KOK = Path(__file__).resolve().parent.parent
 ETIKET_CSV = KOK / "data" / "etiketler" / "etiketler.csv"
+CLAUDE_CSV = KOK / "data" / "etiketler" / "etiketler_claude.csv"
 CIKTI_JSONL = KOK / "data" / "processed" / "ilanlar.jsonl"
 RAPOR = KOK / "reports" / "dogruluk.md"
 
@@ -118,10 +121,12 @@ def goster(deger) -> str:
     return str(deger)
 
 
-def rapor_yaz(etiketler: dict, tahminler: dict) -> str:
+def rapor_yaz(etiketler: dict, tahminler: dict, claude_idler: frozenset = frozenset()) -> str:
     idler = sorted(etiketler.keys() & tahminler.keys())
     satirlar = ["# Doğruluk ölçümü", "",
-                f"Elle etiketlenen {len(idler)} ilan, modelin çıktısıyla alan alan karşılaştırıldı.", "",
+                f"Etiketlenmiş {len(idler)} ilan, modelin çıktısıyla alan alan karşılaştırıldı.", "",
+                f"- İnsanın etiketlediği ilan: {len(set(idler) - claude_idler)}",
+                f"- Claude Opus 5.6'nın etiketlediği ilan: {len(set(idler) & claude_idler)}", "",
                 "## Tek değerli alanlar", "",
                 "| Alan | Doğru | Doğruluk | %95 güven aralığı |", "|---|---|---|---|"]
     yanlislar = []
@@ -134,7 +139,7 @@ def rapor_yaz(etiketler: dict, tahminler: dict) -> str:
             else:
                 bos = d is None or d == "belirtilmemis"
                 kacirdi = t is None or t == "belirtilmemis"
-                tur = "uydurma" if bos else "kaçırma" if kacirdi else "karıştırma"
+                tur = "ekleme" if bos else "kaçırma" if kacirdi else "karıştırma"
                 yanlislar.append((i, alan, goster(d), goster(t), tur))
         alt, ust = guven_araligi(dogru_sayisi, len(idler))
         satirlar.append(f"| `{alan}` | {dogru_sayisi}/{len(idler)} | {yuzde(dogru_sayisi / len(idler))} "
@@ -149,14 +154,14 @@ def rapor_yaz(etiketler: dict, tahminler: dict) -> str:
                         f"| {s['fazla']} | {s['eksik']} |")
     satirlar += ["", "Kesinlik: modelin yazdığı becerilerin kaçı doğru. "
                  "Duyarlılık: ilandaki becerilerin kaçını buldu.",
-                 "", "## Yanlışlar", ""]
+                 "", "## Farklar", ""]
     if yanlislar:
-        satirlar += ["| İlan | Alan | Elle | Model | Hata türü |", "|---|---|---|---|---|"]
+        satirlar += ["| İlan | Alan | Etiket | Model | Fark türü |", "|---|---|---|---|---|"]
         satirlar += [f"| {' | '.join(y)} |" for y in yanlislar]
-        satirlar += ["", "Uydurma: ilanda yok, model yazmış. Kaçırma: ilanda var, model boş bırakmış. "
+        satirlar += ["", "Ekleme: etikette yok, model yazmış. Kaçırma: etikette var, model boş bırakmış. "
                      "Karıştırma: ikisi de dolu ama farklı."]
     else:
-        satirlar.append("Tek değerli alanlarda yanlış yok.")
+        satirlar.append("Tek değerli alanlarda fark yok.")
     return "\n".join(satirlar) + "\n"
 
 
@@ -165,7 +170,10 @@ def main() -> None:
         sys.exit("Etiket tablosu yok. Önce: python src/etiketle.py")
     if not CIKTI_JSONL.exists():
         sys.exit("Model çıktısı yok. Önce: python src/cikar.py")
-    etiketler = etiketleri_oku(ETIKET_CSV)
+    elle = etiketleri_oku(ETIKET_CSV)
+    claude = etiketleri_oku(CLAUDE_CSV) if CLAUDE_CSV.exists() else {}
+    claude = {i: e for i, e in claude.items() if i not in elle}
+    etiketler = {**claude, **elle}
     tahminler = {}
     for satir in CIKTI_JSONL.read_text(encoding="utf-8").splitlines():
         if satir.strip():
@@ -178,7 +186,7 @@ def main() -> None:
     if not etiketler.keys() & tahminler.keys():
         sys.exit("Karşılaştırılacak ilan yok: tablo henüz doldurulmamış.")
 
-    rapor = rapor_yaz(etiketler, tahminler)
+    rapor = rapor_yaz(etiketler, tahminler, frozenset(claude))
     RAPOR.parent.mkdir(exist_ok=True)
     RAPOR.write_text(rapor, encoding="utf-8")
     print(rapor)

@@ -62,7 +62,7 @@ def test_etiket_tablosu_ve_rapor(tmp_path):
     assert list(etiketler) == ["ilan_001"]  # boş satır atlandı
     tahmin = {**etiketler["ilan_001"], "min_deneyim_yil": 2}
     rapor = d.rapor_yaz(etiketler, {"ilan_001": tahmin})
-    assert "| ilan_001 | min_deneyim_yil | (boş) | 2 | uydurma |" in rapor
+    assert "| ilan_001 | min_deneyim_yil | (boş) | 2 | ekleme |" in rapor
 
 
 def test_hatali_etiket_aciklanir(tmp_path):

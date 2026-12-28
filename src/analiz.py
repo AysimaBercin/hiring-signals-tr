@@ -73,6 +73,17 @@ def cubuk_ciz(seri: pd.Series, toplam: int, baslik: str, dosya: Path) -> None:
     plt.close(fig)
 
 
+def iki_grup_tablosu(tablo: pd.DataFrame) -> list[str]:
+    ai = tablo[tablo["rol_kategorisi"] == "ml_ai_muhendisi"]
+    veri = tablo[tablo["rol_kategorisi"] != "ml_ai_muhendisi"]
+    sol, sag = beceri_say(ai).head(5), beceri_say(veri).head(5)
+    satirlar = [f"| ML / AI mühendisi ({len(ai)} ilan) | Diğer veri rolleri ({len(veri)} ilan) |", "|---|---|"]
+    for i in range(max(len(sol), len(sag))):
+        hucreler = [f"{s.index[i]}: {s.iloc[i]}" if i < len(s) else "" for s in (sol, sag)]
+        satirlar.append(f"| {' | '.join(hucreler)} |")
+    return satirlar
+
+
 def oran(sayi: int, toplam: int) -> str:
     return f"{sayi}/{toplam} (%{100 * sayi / toplam:.0f})" if toplam else "veri yok"
 
@@ -103,7 +114,9 @@ def main() -> None:
         "# Analiz", "",
         f"{n} ilan. Bu, piyasanın tamamı değil küçük bir örneklem; oranlar kesin sonuç değil, işarettir.", "",
         "## 1. En çok istenen beceriler", "", "![En çok istenen beceriler](grafikler/beceriler.png)", "",
-        "## 2. Junior ilanları kaç yıl deneyim istiyor?", "",
+        "Yapay zekâ ilanları ve diğer veri ilanları farklı beceriler istiyor:", "",
+        *iki_grup_tablosu(tablo),
+        "", "## 2. Junior ilanları kaç yıl deneyim istiyor?", "",
         f"- Stajyer ya da junior ilan sayısı: {len(junior)}",
         f"- Yıl belirtenler: {oran(len(junior_yil), len(junior))}",
     ]
