@@ -6,7 +6,7 @@
 
 Türkiye'deki veri analisti, veri bilimci, veri mühendisi ve yapay zekâ mühendisi ilanlarından **büyük dil modeli (LLM) ile yapılandırılmış bilgi çıkaran** ve bu bilgileri analiz eden bir proje.
 
-> 🚧 Proje geliştirme aşamasında. Sonuçlar ilan toplama tamamlandığında eklenecek.
+> 🚧 Proje geliştirme aşamasında. İlk tur için 43 ilan toplandı; sonuçlar çıkarma ve doğruluk ölçümü bitince eklenecek.
 
 <details>
 <summary><b>🇬🇧 English summary</b></summary>
@@ -55,8 +55,14 @@ setx ANTHROPIC_API_KEY "anahtarin"
 İlanları `data/raw/` klasörüne koy ([toplama rehberi](docs/veri_toplama.md)), sonra:
 
 ```powershell
-python src/cikar.py
+python src/cikar.py --limit 3   # önce 3 ilanla dene
+python src/cikar.py             # kalanları işle
+python src/etiketle.py          # elle etiketlenecek 20 ilanı seç
+python src/degerlendir.py       # doğruluk raporu
+python src/analiz.py            # analiz ve grafikler
 ```
+
+Etiketlerin nasıl doldurulacağı: [etiketleme rehberi](docs/etiketleme.md). Testler: `python -m pytest`
 
 ## Proje yapısı
 
@@ -64,21 +70,30 @@ python src/cikar.py
 ├── data/
 │   ├── ornek_ilan.txt      # ilan dosyası formatı örneği
 │   ├── raw/                # ham ilanlar (GitHub'a yüklenmez)
-│   └── processed/          # çıkarılan tablo
+│   ├── processed/          # çıkarılan tablo
+│   └── etiketler/          # elle yazılan doğru cevaplar
 ├── docs/
-│   └── veri_toplama.md     # ilan toplama rehberi
-└── src/
-    ├── sema.py             # çıkarılacak alanların şeması
-    └── cikar.py            # LLM ile bilgi çıkarma betiği
+│   ├── veri_toplama.md     # ilan toplama rehberi
+│   └── etiketleme.md       # elle etiketleme rehberi
+├── reports/                # doğruluk raporu, analiz ve grafikler
+├── src/
+│   ├── sema.py             # çıkarılacak alanların şeması
+│   ├── cikar.py            # LLM ile bilgi çıkarma
+│   ├── beceriler.py        # beceri adlarını tek biçime getirme
+│   ├── etiketle.py         # etiketleme tablosu hazırlama
+│   ├── degerlendir.py      # doğruluk ölçümü
+│   └── analiz.py           # analiz ve grafikler
+└── tests/
 ```
 
 ## Yol haritası
 
 - [x] Şema ve bilgi çıkarma betiği
-- [ ] 150-300 ilan toplamak
-- [ ] Doğruluk ölçümü (eval) için örnekleri elle etiketlemek
-- [ ] Analiz ve grafikler
-- [ ] Sonuçların yazısı
+- [x] İlk tur: 43 ilan toplamak
+- [x] Doğruluk ölçümü ve analiz betikleri
+- [ ] 43 ilanı modelle işlemek
+- [ ] 20 ilanı elle etiketleyip doğruluğu ölçmek
+- [ ] Sonuçları grafiklerle README'ye yazmak
 - [ ] RAG ile "ilanlarla sohbet" asistanı (2. aşama)
 
 ## Veri ve etik

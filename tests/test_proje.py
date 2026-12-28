@@ -1,0 +1,78 @@
+import csv
+import sys
+from pathlib import Path
+
+import pandas as pd
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
+
+import analiz
+import degerlendir as d
+from beceriler import beceri_kumesi, standart_ad
+from cikar import ilani_oku
+
+
+def test_ilan_ust_bilgisi_ayrilir(tmp_path):
+    yol = tmp_path / "ilan.txt"
+    yol.write_text("Kaynak: https://a.com/1\nTarih: 2026-12-25\n---\nVeri Analisti\n", encoding="utf-8")
+    assert ilani_oku(yol) == ({"kaynak": "https://a.com/1", "tarih": "2026-12-25"}, "Veri Analisti")
+
+
+def test_beceri_adlari_birlesir():
+    assert standart_ad(" PowerBI ") == "Power BI"
+    assert beceri_kumesi(["PySpark", "Apache Spark", "SQL", "sql", ""]) == {"apache spark", "sql"}
+
+
+def test_beceri_olcumu():
+    s = d.beceri_olc([(["Python", "SQL"], ["python", "Tableau"])])
+    assert (s["kesinlik"], s["duyarlilik"], s["f1"]) == (0.5, 0.5, 0.5)
+    assert (s["fazla"], s["eksik"]) == (1, 1)
+    assert d.beceri_olc([([], [])])["f1"] is None
+
+
+def test_guven_araligi():
+    alt, ust = d.guven_araligi(18, 20)
+    assert alt == pytest.approx(0.699, abs=0.002) and ust == pytest.approx(0.972, abs=0.002)
+
+
+def test_sehir_karsilastirmasi():
+    assert d.ayni_mi("sehir", "İstanbul", "istanbul")
+    assert not d.ayni_mi("sehir", None, "İstanbul")
+
+
+def _tablo_yaz(yol, satir):
+    alanlar = ["ilan_id", *d.TEK_DEGERLI, *d.BECERI_ALANLARI]
+    with yol.open("w", encoding="utf-8-sig", newline="") as f:
+        y = csv.DictWriter(f, alanlar, delimiter=";", restval="")
+        y.writeheader()
+        y.writerow(satir)
+        y.writerow({"ilan_id": "ilan_099"})
+
+
+DOLU = dict(ilan_id="ilan_001", rol_kategorisi="veri_analisti", seviye="junior", min_deneyim_yil="",
+            calisma_sekli="hibrit", sehir="İstanbul", egitim="lisans", zorunlu_beceriler="SQL, Python",
+            llm_genai_geciyor_mu="Hayır", ingilizce_isteniyor_mu="evet")
+
+
+def test_etiket_tablosu_ve_rapor(tmp_path):
+    yol = tmp_path / "e.csv"
+    _tablo_yaz(yol, DOLU)
+    etiketler = d.etiketleri_oku(yol)
+    assert list(etiketler) == ["ilan_001"]  # boş satır atlandı
+    tahmin = {**etiketler["ilan_001"], "min_deneyim_yil": 2}
+    rapor = d.rapor_yaz(etiketler, {"ilan_001": tahmin})
+    assert "| ilan_001 | min_deneyim_yil | (boş) | 2 | uydurma |" in rapor
+
+
+def test_hatali_etiket_aciklanir(tmp_path):
+    yol = tmp_path / "e.csv"
+    _tablo_yaz(yol, {**DOLU, "seviye": "cırak"})
+    with pytest.raises(SystemExit, match="cırak"):
+        d.etiketleri_oku(yol)
+
+
+def test_beceri_ilan_basina_bir_sayilir():
+    tablo = pd.DataFrame({"zorunlu_beceriler": [["SQL", "sql"], ["SQL"]],
+                          "tercih_sebebi_beceriler": [["SQL"], ["PowerBI"]]})
+    assert analiz.beceri_say(tablo).to_dict() == {"SQL": 2, "Power BI": 1}
