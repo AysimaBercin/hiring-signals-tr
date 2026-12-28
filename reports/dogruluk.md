@@ -22,7 +22,7 @@ Etiketlenmiş 10 ilan, modelin çıktısıyla alan alan karşılaştırıldı.
 
 | Alan | Kesinlik | Duyarlılık | F1 | Modelin eklediği | Modelin kaçırdığı |
 |---|---|---|---|---|---|
-| `zorunlu_beceriler` | %87 | %89 | %88 | 16 | 13 |
+| `zorunlu_beceriler` | %87 | %87 | %87 | 16 | 15 |
 | `tercih_sebebi_beceriler` | %98 | %94 | %96 | 1 | 3 |
 
 Kesinlik: modelin yazdığı becerilerin kaçı doğru. Duyarlılık: ilandaki becerilerin kaçını buldu.
