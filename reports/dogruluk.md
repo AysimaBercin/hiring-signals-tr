@@ -9,7 +9,7 @@ Etiketlenmiş 10 ilan, modelin çıktısıyla alan alan karşılaştırıldı.
 
 | Alan | Doğru | Doğruluk | %95 güven aralığı |
 |---|---|---|---|
-| `rol_kategorisi` | 9/10 | %90 | %60 - %98 |
+| `rol_kategorisi` | 10/10 | %100 | %72 - %100 |
 | `seviye` | 9/10 | %90 | %60 - %98 |
 | `min_deneyim_yil` | 9/10 | %90 | %60 - %98 |
 | `calisma_sekli` | 10/10 | %100 | %72 - %100 |
@@ -31,7 +31,6 @@ Kesinlik: modelin yazdığı becerilerin kaçı doğru. Duyarlılık: ilandaki b
 
 | İlan | Alan | Etiket | Model | Fark türü |
 |---|---|---|---|---|
-| ilan_024 | rol_kategorisi | veri_muhendisi | ml_ai_muhendisi | karıştırma |
 | ilan_016 | seviye | belirtilmemis | lead | ekleme |
 | ilan_043 | min_deneyim_yil | (boş) | 0 | ekleme |
 | ilan_016 | egitim | belirtilmemis | lisans | ekleme |
