@@ -40,3 +40,5 @@ Yalnızca ilanda açıkça yazan seviyeyi işaretle, deneyim yılından tahmin e
 ## Yalnızca Türkçe ilanlar
 
 `python src/etiketle.py --dil tr` yalnızca Türkçe ilanları seçer. Bu durumda ölçülen doğruluk da yalnızca Türkçe ilanlar için geçerlidir; İngilizce ilanlar hakkında bir şey söylemez. Raporda ve README'de bunu belirt.
+
+`--dil karisik --adet 10` beş Türkçe ve beş İngilizce ilan seçip sırayla dizer. Türkçe ilanlar veri setinde azınlıkta olduğu için bu örneklemde payları gerçekte olduğundan yüksektir; raporda bunu belirt.

@@ -122,3 +122,9 @@ def test_dil_bulunur():
 
     assert dil_bul("Python ve SQL bilen, veri analizi için ekip arkadaşı") == "tr"
     assert dil_bul("Experience with Python and SQL in the cloud") == "en"
+
+
+def test_diller_sirayla_dizilir():
+    from etiketle import sirayla_karistir
+
+    assert sirayla_karistir(["t1", "t2"], ["e1", "e2"]) == ["t1", "e1", "t2", "e2"]

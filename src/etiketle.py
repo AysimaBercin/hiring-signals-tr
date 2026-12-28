@@ -4,6 +4,7 @@
     python src/etiketle.py            # rastgele 20 ilan
     python src/etiketle.py --adet 15
     python src/etiketle.py --dil tr   # yalnızca Türkçe ilanlar
+    python src/etiketle.py --dil karisik --adet 10   # bir Türkçe, bir İngilizce
 
 Çıktı: data/etiketler/etiketler.csv (Excel'de açılır, ayırıcı noktalı virgül)
 
@@ -49,23 +50,34 @@ def etiket_girilmis_mi() -> bool:
         return any((s.get(a) or "").strip() for s in csv.DictReader(f, delimiter=";") for a in ALANLAR)
 
 
+def sirayla_karistir(turkce: list[str], ingilizce: list[str]) -> list[str]:
+    """Bir Türkçe, bir İngilizce dizer. İki dilden eşit sayıda alır."""
+    return [i for cift in zip(turkce, ingilizce) for i in cift]
+
+
 def main() -> None:
     ayristirici = argparse.ArgumentParser(description="Boş etiketleme tablosu hazırlar.")
     ayristirici.add_argument("--adet", type=int, default=20)
     ayristirici.add_argument("--tohum", type=int, default=42, help="aynı tohum aynı ilanları seçer")
-    ayristirici.add_argument("--dil", choices=["tr", "en"], help="yalnızca bu dildeki ilanlardan seç")
+    ayristirici.add_argument("--dil", choices=["tr", "en", "karisik"], help="ilan dili; karisik: yarı yarıya")
     secenekler = ayristirici.parse_args()
 
     if ETIKET_CSV.exists() and etiket_girilmis_mi():
         sys.exit(f"{ETIKET_CSV} içinde etiketler var. Emeğin silinmesin diye üzerine yazılmadı.")
 
     idler = sorted(d.stem for d in HAM_KLASOR.glob("*.txt") if d.stem not in DENEME_ILANLARI)
-    if secenekler.dil:
-        idler = [i for i in idler
-                 if dil_bul((HAM_KLASOR / f"{i}.txt").read_text(encoding="utf-8")) == secenekler.dil]
+    diller = {i: dil_bul((HAM_KLASOR / f"{i}.txt").read_text(encoding="utf-8")) for i in idler}
+    if secenekler.dil in ("tr", "en"):
+        idler = [i for i in idler if diller[i] == secenekler.dil]
     if not idler:
         sys.exit(f"{HAM_KLASOR} içinde uygun ilan yok.")
-    secilen = sorted(random.Random(secenekler.tohum).sample(idler, min(secenekler.adet, len(idler))))
+    rastgele = random.Random(secenekler.tohum)
+    if secenekler.dil == "karisik":
+        gruplar = [[i for i in idler if diller[i] == dil] for dil in ("tr", "en")]
+        yarisi = min(secenekler.adet // 2, *map(len, gruplar))
+        secilen = sirayla_karistir(*(sorted(rastgele.sample(g, yarisi)) for g in gruplar))
+    else:
+        secilen = sorted(rastgele.sample(idler, min(secenekler.adet, len(idler))))
 
     ETIKET_CSV.parent.mkdir(parents=True, exist_ok=True)
     with ETIKET_CSV.open("w", encoding="utf-8-sig", newline="") as f:
