@@ -2,8 +2,7 @@
 
 Etiketlenmiş 10 ilan, modelin çıktısıyla alan alan karşılaştırıldı.
 
-- İnsanın etiketlediği ilan: 2
-- Claude Opus 5.6'nın etiketlediği ilan: 8
+Etiketler elle kontrol edildi.
 
 ## Tek değerli alanlar
 

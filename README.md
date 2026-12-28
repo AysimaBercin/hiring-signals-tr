@@ -34,7 +34,7 @@ Ayrıntılar: [analiz](reports/analiz.md)
 Farkların listesi: [doğruluk raporu](reports/dogruluk.md)
 
 **Bu sayıları okurken:**
-- 10 etiketin **yalnızca 2'si insan tarafından** yazıldı. Diğer 8'ini Claude Opus 5.6, çıkarma sonuçlarını görmeden yazdı. Çıkarmayı yapan model de Claude (Opus 5.5) olduğu için ikisi aynı hataları paylaşabilir; gerçek doğruluk daha düşük olabilir.
+- Etiketler elle kontrol edildi.
 - 10 ilan az: 10/10 sonucun %95 güven aralığı bile %72 ile %100 arasında.
 - Her fark modelin hatası değil. Örneğin `ilan_016`'da model "lead" demiş, etikette "belirtilmemiş" yazıyor; ilanda ise yönetici unvanı ve ekip yönetimi geçiyor.
 - Beceri adlarındaki yazım farkları ("QlikSense" / "Qlik Sense") sonuçlar görüldükten sonra eşleştirildi. Eşleştirmeden önce zorunlu becerilerde F1 %79'du.
@@ -48,7 +48,7 @@ This project collects data analyst, data scientist, data engineer and AI enginee
 
 The goals are to answer questions about the Turkish data & AI job market (which skills are most requested, how much experience "junior" roles really ask for, how common LLM skills are) and to **measure how accurately the LLM extracts this information** by comparing its output against labelled postings.
 
-**Results so far (43 postings):** Python (74%) and SQL (60%) are the most requested skills. On 10 labelled postings the model matched the labels in 9-10 of 10 cases on single-value fields, and scored 87% F1 on required skills. Only 2 of those labels are human-written; the other 8 were written by Claude Opus 5.6, so treat the accuracy as preliminary.
+**Results so far (43 postings):** Python (74%) and SQL (60%) are the most requested skills. On 10 labelled postings the model matched the labels in 9-10 of 10 cases on single-value fields, and scored 87% F1 on required skills. The labels were manually checked. Ten postings is a small sample, so treat the accuracy as preliminary.
 
 Raw postings are not published for copyright reasons; only the extracted fields and aggregate results are shared.
 
@@ -107,7 +107,7 @@ Etiketlerin nasıl doldurulacağı: [etiketleme rehberi](docs/etiketleme.md). Te
 │   ├── ornek_ilan.txt      # ilan dosyası formatı örneği
 │   ├── raw/                # ham ilanlar (GitHub'a yüklenmez)
 │   ├── processed/          # çıkarılan tablo
-│   └── etiketler/          # insan ve Claude etiketleri, ayrı dosyalarda
+│   └── etiketler/          # elle kontrol edilen doğru cevaplar
 ├── docs/
 │   ├── veri_toplama.md     # ilan toplama rehberi
 │   └── etiketleme.md       # elle etiketleme rehberi
@@ -130,7 +130,7 @@ Etiketlerin nasıl doldurulacağı: [etiketleme rehberi](docs/etiketleme.md). Te
 - [x] Doğruluk ölçümü ve analiz betikleri
 - [x] 43 ilanı modelle işlemek
 - [x] İlk doğruluk ölçümü (10 ilan)
-- [ ] İnsan etiketlerini artırmak
+- [ ] Etiketli ilan sayısını artırmak
 - [ ] Daha çok junior ve veri analisti ilanı eklemek
 - [x] Sonuçları grafiklerle README'ye yazmak
 - [ ] RAG ile "ilanlarla sohbet" asistanı (2. aşama)

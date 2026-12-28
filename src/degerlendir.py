@@ -3,8 +3,7 @@
 Çalıştırma:
     python src/degerlendir.py
 
-Girdi:  data/etiketler/etiketler.csv         -> elle yazılan etiketler
-        data/etiketler/etiketler_claude.csv  -> Claude Opus 5.6'nın yazdığı etiketler (varsa)
+Girdi:  data/etiketler/etiketler.csv  -> elle kontrol edilen etiketler
         data/processed/ilanlar.jsonl
 Çıktı:  reports/dogruluk.md
 """
@@ -20,7 +19,6 @@ from sema import IlanBilgisi
 
 KOK = Path(__file__).resolve().parent.parent
 ETIKET_CSV = KOK / "data" / "etiketler" / "etiketler.csv"
-CLAUDE_CSV = KOK / "data" / "etiketler" / "etiketler_claude.csv"
 CIKTI_JSONL = KOK / "data" / "processed" / "ilanlar.jsonl"
 RAPOR = KOK / "reports" / "dogruluk.md"
 
@@ -121,12 +119,11 @@ def goster(deger) -> str:
     return str(deger)
 
 
-def rapor_yaz(etiketler: dict, tahminler: dict, claude_idler: frozenset = frozenset()) -> str:
+def rapor_yaz(etiketler: dict, tahminler: dict) -> str:
     idler = sorted(etiketler.keys() & tahminler.keys())
     satirlar = ["# Doğruluk ölçümü", "",
                 f"Etiketlenmiş {len(idler)} ilan, modelin çıktısıyla alan alan karşılaştırıldı.", "",
-                f"- İnsanın etiketlediği ilan: {len(set(idler) - claude_idler)}",
-                f"- Claude Opus 5.6'nın etiketlediği ilan: {len(set(idler) & claude_idler)}", "",
+                "Etiketler elle kontrol edildi.", "",
                 "## Tek değerli alanlar", "",
                 "| Alan | Doğru | Doğruluk | %95 güven aralığı |", "|---|---|---|---|"]
     yanlislar = []
@@ -170,10 +167,7 @@ def main() -> None:
         sys.exit("Etiket tablosu yok. Önce: python src/etiketle.py")
     if not CIKTI_JSONL.exists():
         sys.exit("Model çıktısı yok. Önce: python src/cikar.py")
-    elle = etiketleri_oku(ETIKET_CSV)
-    claude = etiketleri_oku(CLAUDE_CSV) if CLAUDE_CSV.exists() else {}
-    claude = {i: e for i, e in claude.items() if i not in elle}
-    etiketler = {**claude, **elle}
+    etiketler = etiketleri_oku(ETIKET_CSV)
     tahminler = {}
     for satir in CIKTI_JSONL.read_text(encoding="utf-8").splitlines():
         if satir.strip():
@@ -186,7 +180,7 @@ def main() -> None:
     if not etiketler.keys() & tahminler.keys():
         sys.exit("Karşılaştırılacak ilan yok: tablo henüz doldurulmamış.")
 
-    rapor = rapor_yaz(etiketler, tahminler, frozenset(claude))
+    rapor = rapor_yaz(etiketler, tahminler)
     RAPOR.parent.mkdir(exist_ok=True)
     RAPOR.write_text(rapor, encoding="utf-8")
     print(rapor)

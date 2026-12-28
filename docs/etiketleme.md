@@ -1,6 +1,6 @@
 # Etiketleme Rehberi
 
-Modelin ne kadar doğru çalıştığını ölçmek için bazı ilanların doğru cevabını elle yazıyoruz.
+Modelin ne kadar doğru çalıştığını ölçmek için bazı ilanların doğru cevabını hazırlayıp elle kontrol ediyoruz.
 
 1. `python src/etiketle.py` komutu rastgele 20 ilan seçip `data/etiketler/etiketler.csv` dosyasını hazırlar.
 2. `python src/etiket_gir.py` ilanları sırayla açar ve soruları terminalde sorar.
