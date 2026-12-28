@@ -1,7 +1,8 @@
 """data/raw içindeki ilan metinlerinden yapılandırılmış bilgi çıkarır.
 
 Çalıştırma (proje klasöründeyken):
-    python src/cikar.py
+    python src/cikar.py            # bütün ilanlar
+    python src/cikar.py --limit 3  # önce küçük bir deneme
 
 Sonuçlar:
     data/processed/ilanlar.jsonl  -> her satır bir ilan (ham çıktı)
@@ -10,6 +11,7 @@ Sonuçlar:
 Daha önce işlenmiş ilanları atlar; yarıda kalırsa tekrar çalıştırman yeterli.
 """
 
+import argparse
 import json
 import sys
 from pathlib import Path
@@ -89,12 +91,18 @@ def csv_olustur() -> None:
 
 
 def main() -> None:
+    ayristirici = argparse.ArgumentParser(description="İlanlardan yapılandırılmış bilgi çıkarır.")
+    ayristirici.add_argument("--limit", type=int, help="en fazla kaç yeni ilan işlensin")
+    secenekler = ayristirici.parse_args()
+
     dosyalar = sorted(HAM_KLASOR.glob("*.txt"))
     if not dosyalar:
         sys.exit(f"{HAM_KLASOR} içinde .txt dosyası yok. Önce ilanları topla (docs/veri_toplama.md).")
 
     bitenler = islenmis_idler()
     yapilacaklar = [d for d in dosyalar if d.stem not in bitenler]
+    if secenekler.limit is not None:
+        yapilacaklar = yapilacaklar[: secenekler.limit]
     print(f"Toplam {len(dosyalar)} ilan, {len(yapilacaklar)} tanesi işlenecek.")
 
     client = anthropic.Anthropic()  # ANTHROPIC_API_KEY ortam değişkenini okur
@@ -136,7 +144,7 @@ def main() -> None:
         }
         with CIKTI_JSONL.open("a", encoding="utf-8") as f:
             f.write(json.dumps(kayit, ensure_ascii=False) + "\n")
-        print(f"[{sira}] {yol.name}: {kayit['baslik']} ({kayit['seviye']})")
+        print(f"[{sira}] {yol.name}: {kayit['baslik']}")
 
     print(f"Kullanılan token: {toplam_girdi:,} girdi, {toplam_cikti:,} çıktı")
     if CIKTI_JSONL.exists():

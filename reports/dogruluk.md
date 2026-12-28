@@ -1,0 +1,36 @@
+# Doğruluk ölçümü
+
+Etiketlenmiş 10 ilan, modelin çıktısıyla alan alan karşılaştırıldı.
+
+Etiketler elle kontrol edildi.
+
+## Tek değerli alanlar
+
+| Alan | Doğru | Doğruluk | %95 güven aralığı |
+|---|---|---|---|
+| `rol_kategorisi` | 10/10 | %100 | %72 - %100 |
+| `seviye` | 9/10 | %90 | %60 - %98 |
+| `min_deneyim_yil` | 10/10 | %100 | %72 - %100 |
+| `calisma_sekli` | 10/10 | %100 | %72 - %100 |
+| `sehir` | 10/10 | %100 | %72 - %100 |
+| `egitim` | 9/10 | %90 | %60 - %98 |
+| `llm_genai_geciyor_mu` | 10/10 | %100 | %72 - %100 |
+| `ingilizce_isteniyor_mu` | 10/10 | %100 | %72 - %100 |
+
+## Beceriler
+
+| Alan | Kesinlik | Duyarlılık | F1 | Modelin eklediği | Modelin kaçırdığı |
+|---|---|---|---|---|---|
+| `zorunlu_beceriler` | %86 | %88 | %87 | 17 | 14 |
+| `tercih_sebebi_beceriler` | %98 | %94 | %96 | 1 | 3 |
+
+Kesinlik: modelin yazdığı becerilerin kaçı doğru. Duyarlılık: ilandaki becerilerin kaçını buldu.
+
+## Farklar
+
+| İlan | Alan | Etiket | Model | Fark türü |
+|---|---|---|---|---|
+| ilan_016 | seviye | belirtilmemis | lead | ekleme |
+| ilan_016 | egitim | belirtilmemis | lisans | ekleme |
+
+Ekleme: etikette yok, model yazmış. Kaçırma: etikette var, model boş bırakmış. Karıştırma: ikisi de dolu ama farklı.
