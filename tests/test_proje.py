@@ -128,3 +128,22 @@ def test_diller_sirayla_dizilir():
     from etiketle import sirayla_karistir
 
     assert sirayla_karistir(["t1", "t2"], ["e1", "e2"]) == ["t1", "e1", "t2", "e2"]
+
+
+def test_liste_yenilenince_etiketler_korunur(tmp_path, monkeypatch):
+    import etiketle
+
+    for i in range(4, 8):
+        (tmp_path / f"ilan_{i:03}.txt").write_text("Python ve SQL için bir ekip" if i < 6 else "Python and SQL for the team",
+                                                   encoding="utf-8")
+    yol = tmp_path / "e.csv"
+    _tablo_yaz(yol, {**DOLU, "ilan_id": "ilan_005"})
+    monkeypatch.setattr(etiketle, "HAM_KLASOR", tmp_path)
+    monkeypatch.setattr(etiketle, "ETIKET_CSV", yol)
+    monkeypatch.setattr(sys, "argv", ["etiketle.py", "--dil", "karisik", "--adet", "4"])
+    etiketle.main()
+
+    with yol.open(encoding="utf-8-sig", newline="") as f:
+        satirlar = list(csv.DictReader(f, delimiter=";"))
+    assert satirlar[0]["ilan_id"] == "ilan_005" and satirlar[0]["zorunlu_beceriler"] == "SQL, Python"
+    assert sorted(s["ilan_id"] for s in satirlar) == ["ilan_004", "ilan_005", "ilan_006", "ilan_007"]

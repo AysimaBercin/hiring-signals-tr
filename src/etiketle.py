@@ -45,9 +45,19 @@ def dil_bul(metin: str) -> str:
     return "tr" if tr > en else "en"
 
 
-def etiket_girilmis_mi() -> bool:
+def dolu_satirlar() -> list[dict]:
+    """Önceden etiketlenmiş ilanlar. Liste yenilense de korunurlar."""
+    if not ETIKET_CSV.exists():
+        return []
     with ETIKET_CSV.open(encoding="utf-8-sig", newline="") as f:
-        return any((s.get(a) or "").strip() for s in csv.DictReader(f, delimiter=";") for a in ALANLAR)
+        return [s for s in csv.DictReader(f, delimiter=";") if any((s.get(a) or "").strip() for a in ALANLAR)]
+
+
+def eksigi_sec(idler: list[str], dolu: set[str], adet: int, rastgele: random.Random) -> list[str]:
+    """Etiketlenmiş olanları korur, adet tamamlanana kadar rastgele yenilerini ekler."""
+    eski = [i for i in idler if i in dolu]
+    yeni = [i for i in idler if i not in dolu]
+    return eski + sorted(rastgele.sample(yeni, min(max(0, adet - len(eski)), len(yeni))))
 
 
 def sirayla_karistir(turkce: list[str], ingilizce: list[str]) -> list[str]:
@@ -62,9 +72,8 @@ def main() -> None:
     ayristirici.add_argument("--dil", choices=["tr", "en", "karisik"], help="ilan dili; karisik: yarı yarıya")
     secenekler = ayristirici.parse_args()
 
-    if ETIKET_CSV.exists() and etiket_girilmis_mi():
-        sys.exit(f"{ETIKET_CSV} içinde etiketler var. Emeğin silinmesin diye üzerine yazılmadı.")
-
+    dolu = dolu_satirlar()
+    dolu_idler = {s["ilan_id"] for s in dolu}
     idler = sorted(d.stem for d in HAM_KLASOR.glob("*.txt") if d.stem not in DENEME_ILANLARI)
     diller = {i: dil_bul((HAM_KLASOR / f"{i}.txt").read_text(encoding="utf-8")) for i in idler}
     if secenekler.dil in ("tr", "en"):
@@ -75,16 +84,18 @@ def main() -> None:
     if secenekler.dil == "karisik":
         gruplar = [[i for i in idler if diller[i] == dil] for dil in ("tr", "en")]
         yarisi = min(secenekler.adet // 2, *map(len, gruplar))
-        secilen = sirayla_karistir(*(sorted(rastgele.sample(g, yarisi)) for g in gruplar))
+        secilen = sirayla_karistir(*(eksigi_sec(g, dolu_idler, yarisi, rastgele) for g in gruplar))
     else:
-        secilen = sorted(rastgele.sample(idler, min(secenekler.adet, len(idler))))
+        secilen = eksigi_sec(idler, dolu_idler, secenekler.adet, rastgele)
+    bos = [i for i in secilen if i not in dolu_idler]
 
     ETIKET_CSV.parent.mkdir(parents=True, exist_ok=True)
     with ETIKET_CSV.open("w", encoding="utf-8-sig", newline="") as f:
         yazici = csv.writer(f, delimiter=";")
         yazici.writerow(["ilan_id", *ALANLAR])
-        yazici.writerows([ilan_id] + [""] * len(ALANLAR) for ilan_id in secilen)
-    print(f"{len(secilen)} ilanlık tablo hazır: {ETIKET_CSV}")
+        yazici.writerows([s["ilan_id"], *(s[a] for a in ALANLAR)] for s in dolu)
+        yazici.writerows([ilan_id] + [""] * len(ALANLAR) for ilan_id in bos)
+    print(f"{len(dolu) + len(bos)} ilanlık tablo hazır ({len(dolu)} tanesi etiketli, korundu): {ETIKET_CSV}")
     print("Nasıl doldurulacağı: docs/etiketleme.md")
 
 
