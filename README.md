@@ -1,48 +1,15 @@
 # hiring-signals-tr
 
-**Türkiye'de Veri ve AI İlanları Ne İstiyor?**
+**Türkiye'deki veri ve yapay zekâ ilanları ne istiyor?**
 
-*Extracting hiring signals from Turkish data & AI job postings with LLMs.*
+İş ilanlarını büyük dil modeliyle (Claude) yapılandırılmış veriye dönüştüren, analiz eden ve modelin doğruluğunu ölçen bir proje.
 
-Türkiye'deki veri analisti, veri bilimci, veri mühendisi ve yapay zekâ mühendisi ilanlarından **büyük dil modeli (LLM) ile yapılandırılmış bilgi çıkaran** ve bu bilgileri analiz eden bir proje.
-
-## Sonuçlar
-
-25 Aralık 2026'da LinkedIn'den elle toplanan **43 ilan** üzerinden:
-
-![En çok istenen beceriler](reports/grafikler/beceriler.png)
-
-- **Python (%74) ve SQL (%60)** en çok istenen iki beceri.
-- **İstenen beceriler role göre değişiyor.** Yapay zekâ ilanlarında Python'dan sonra RAG ve vektör veritabanları geliyor. Diğer veri rollerinde ilk sırada SQL var, onu Python ve Power BI izliyor.
-- **LLM artık yalnızca yapay zekâ mühendisliğinin konusu değil:** yapay zekâ mühendisliği dışındaki 21 ilanın 9'unda da LLM ya da üretken yapay zekâ geçiyor.
-- **Hibrit çalışma yaygın:** 25 hibrit, 9 ofis, 8 uzaktan, 1 belirtilmemiş.
-- Deneyim yılı yazan 28 ilanda ortanca **3 yıl**.
-
-Ayrıntılar: [analiz](reports/analiz.md)
-
-### Model ne kadar doğru çıkarıyor?
-
-10 ilanın etiketleriyle karşılaştırıldı:
-
-| Alan | Etiketle uyum |
-|---|---|
-| Rol, deneyim yılı, çalışma şekli, şehir, LLM geçiyor mu, İngilizce isteniyor mu | 10/10 |
-| Seviye, eğitim | 9/10 |
-| Zorunlu beceriler (F1) | %87 |
-| Tercih sebebi beceriler (F1) | %96 |
-
-Farkların listesi: [doğruluk raporu](reports/dogruluk.md)
-
-**Bu sayıları okurken:**
-- Etiketler elle kontrol edildi.
-- 10 ilan az: 10/10 sonucun %95 güven aralığı bile %72 ile %100 arasında.
-- Her fark modelin hatası değil. Örneğin `ilan_016`'da model "lead" demiş, etikette "belirtilmemiş" yazıyor; ilanda ise yönetici unvanı ve ekip yönetimi geçiyor.
-- Beceri adlarındaki yazım farkları ("QlikSense" / "Qlik Sense") sonuçlar görüldükten sonra eşleştirildi. Eşleştirmeden önce zorunlu becerilerde F1 %79'du.
-- "Tableau ya da Power BI" gibi birbirinin alternatifi olan araçlar ayrı ayrı sayıldı, bu yüzden bazı araçların payı gerçekte olduğundan yüksek görünebilir.
-- 43 ilan küçük bir örneklem ve yarısı yapay zekâ ilanı. Yalnızca 4 junior ilan var, bu yüzden junior deneyim sorusuna henüz cevap verilemiyor.
+| İlan | En çok istenen | LLM geçen ilan | Ortanca deneyim |
+|:---:|:---:|:---:|:---:|
+| **43** | **Python %74, SQL %60** | **%72** | **3 yıl** |
 
 <details>
-<summary><b>🇬🇧 English summary</b></summary>
+<summary><b>English summary</b></summary>
 
 This project collects data analyst, data scientist, data engineer and AI engineer job postings from Turkey and uses a large language model (Claude, via structured outputs) to turn each free-text posting into a structured record: role, seniority, minimum years of experience, work mode, required and nice-to-have skills, and whether LLM / generative AI skills are mentioned.
 
@@ -54,53 +21,70 @@ Raw postings are not published for copyright reasons; only the extracted fields 
 
 </details>
 
-## Araştırma soruları
+## Bulgular
 
-1. Veri ve AI ilanlarında en çok istenen teknik beceriler neler?
-2. Junior ilanları gerçekte kaç yıl deneyim istiyor?
-3. İlanların ne kadarında LLM ve üretken yapay zekâ becerileri geçiyor?
-4. Uzaktan, hibrit ve ofis çalışmanın oranları ne?
-5. **LLM bu bilgileri ne kadar doğru çıkarıyor?** Model nerede yanılıyor, nerede uyduruyor?
+![En çok istenen beceriler](reports/grafikler/beceriler.png)
+
+- **İstenen beceriler role göre değişiyor.** Yapay zekâ ilanlarında Python'u RAG ve vektör veritabanları izliyor. Diğer veri rollerinde ilk sırada SQL var; ardından Python ve Power BI geliyor.
+- **LLM bilgisi yapay zekâ mühendisliğinin dışına taşmış.** Diğer veri rollerindeki 21 ilanın 9'unda da LLM ya da üretken yapay zekâ geçiyor.
+- **Hibrit çalışma yaygın.** 25 ilan hibrit, 9 ilan ofis, 8 ilan uzaktan; 1 ilanda belirtilmemiş.
+
+Ayrıntılar: [analiz raporu](reports/analiz.md)
+
+## Model doğruluğu
+
+Modelin çıktısı, elle kontrol edilen 10 ilanın etiketleriyle karşılaştırıldı.
+
+| Alan | Uyum |
+|---|---|
+| Rol, deneyim yılı, çalışma şekli, şehir, LLM, İngilizce | 10/10 |
+| Seviye, eğitim | 9/10 |
+| Zorunlu beceriler (F1) | %87 |
+| Tercih sebebi beceriler (F1) | %96 |
+
+Güven aralıkları ve farkların listesi: [doğruluk raporu](reports/dogruluk.md)
 
 ## Yöntem
 
 ```
-İlan metinleri  →  LLM ile bilgi çıkarma  →  Tablo (CSV)  →  Analiz ve grafikler
-                   (şemaya uygun JSON)          ↓
-                                         Doğruluk ölçümü (etiketlenmiş örneklerle)
+İlan metni  →  Claude ile bilgi çıkarma  →  Tablo  →  Analiz ve grafikler
+               (şemaya uygun JSON)           ↓
+                                     Doğruluk ölçümü
 ```
 
-- **Model:** Claude Opus 5.5, structured outputs ile. Model, yanıtını `src/sema.py` dosyasındaki şemaya uymak zorunda.
-- **Şema:** Başlık, rol, seviye, deneyim yılı, çalışma şekli, şehir, eğitim, zorunlu ve tercih sebebi beceriler, LLM/GenAI geçiyor mu, İngilizce isteniyor mu.
-- **Bilgi yoksa:** Model tahmin yürütmez; sayı ve metin alanları boş, seçenekli alanlar `belirtilmemis` olur.
-- **Doğruluk ölçümü:** 10 ilanın etiketleri modelin çıktısıyla alan alan karşılaştırıldı.
+1. **Toplama:** İlanlar 25 Aralık 2026'da LinkedIn'den elle toplandı.
+2. **Çıkarma:** Claude Opus 5.5 her ilandan rol, seviye, deneyim, şehir, eğitim ve beceriler gibi alanları çıkardı. Yanıtlar structured outputs ile [sabit bir şemaya](src/sema.py) bağlandı; modele ilanda olmayan bilgiyi tahmin etmemesi söylendi.
+3. **Ölçme:** Tek değerli alanlarda doğruluk ve %95 güven aralığı, becerilerde kesinlik, duyarlılık ve F1 hesaplandı.
+4. **Analiz:** Beceri adlarındaki yazım farkları birleştirilip sayıldı.
 
-## Kurulum
+## Sınırlar
+
+- 43 ilan küçük bir örneklem ve yarısı yapay zekâ ilanı. Sonuçlar bütün piyasayı temsil etmez.
+- Doğruluk 10 ilanda ölçüldü. 10/10 sonucun bile %95 güven aralığı %72 ile %100 arasında.
+- Yalnızca 4 junior ilan olduğu için junior deneyim beklentisi hakkında sonuç çıkarılamıyor.
+- "Tableau ya da Power BI" gibi alternatif araçlar ayrı ayrı sayıldı; bazı araçların payı gerçekte olduğundan yüksek görünebilir.
+- Yazım farkları ("QlikSense" / "Qlik Sense") sonuçlar görüldükten sonra eşleştirildi. Öncesinde zorunlu becerilerde F1 %79'du.
+
+## Çalıştırma
 
 ```powershell
 pip install -r requirements.txt
+setx ANTHROPIC_API_KEY "anahtarin"   # sonra terminali yeniden aç
 ```
 
-Claude API anahtarını ortam değişkeni olarak tanımla:
+İlanları `data/raw/` klasörüne koyduktan sonra ([toplama rehberi](docs/veri_toplama.md)):
 
-```powershell
-setx ANTHROPIC_API_KEY "anahtarin"
-```
+| Komut | Ne yapar |
+|---|---|
+| `python src/cikar.py --limit 3` | 3 ilanla deneme yapar (`--limit` olmadan hepsini işler) |
+| `python src/etiketle.py` | Etiketlenecek ilanları seçer ([rehber](docs/etiketleme.md)) |
+| `python src/etiket_gir.py` | Etiketleri terminalde sorar |
+| `python src/degerlendir.py` | Doğruluk raporunu üretir |
+| `python src/analiz.py` | Analizi ve grafikleri üretir |
+| `python -m pytest` | Testleri çalıştırır |
 
-İlanları `data/raw/` klasörüne koy ([toplama rehberi](docs/veri_toplama.md)), sonra:
-
-```powershell
-python src/cikar.py --limit 3   # önce 3 ilanla dene
-python src/cikar.py             # kalanları işle
-python src/etiketle.py          # elle etiketlenecek 20 ilanı seç
-python src/etiket_gir.py        # etiketleri soru soru doldur
-python src/degerlendir.py       # doğruluk raporu
-python src/analiz.py            # analiz ve grafikler
-```
-
-Etiketlerin nasıl doldurulacağı: [etiketleme rehberi](docs/etiketleme.md). Testler: `python -m pytest`
-
-## Proje yapısı
+<details>
+<summary><b>Proje yapısı</b></summary>
 
 ```
 ├── data/
@@ -123,18 +107,18 @@ Etiketlerin nasıl doldurulacağı: [etiketleme rehberi](docs/etiketleme.md). Te
 └── tests/
 ```
 
-## Yol haritası
+</details>
 
-- [x] Şema ve bilgi çıkarma betiği
-- [x] İlk tur: 43 ilan toplamak
-- [x] Doğruluk ölçümü ve analiz betikleri
-- [x] 43 ilanı modelle işlemek
-- [x] İlk doğruluk ölçümü (10 ilan)
-- [ ] Etiketli ilan sayısını artırmak
-- [ ] Daha çok junior ve veri analisti ilanı eklemek
-- [x] Sonuçları grafiklerle README'ye yazmak
-- [ ] RAG ile "ilanlarla sohbet" asistanı (2. aşama)
+## Sonraki adımlar
+
+- Daha çok junior ve veri analisti ilanı eklemek
+- Etiketli ilan sayısını artırmak
+- İlanlarla sohbet edilebilen bir RAG asistanı
 
 ## Veri ve etik
 
-Ham ilan metinleri telif hakkı nedeniyle paylaşılmaz; yalnızca çıkarılmış alanlar ve toplu analiz sonuçları paylaşılır. İlanlar elle toplanır, otomatik veri çekme kullanılmaz.
+Ham ilan metinleri telif hakkı nedeniyle paylaşılmaz; yalnızca çıkarılan alanlar ve toplu sonuçlar yer alır. İlanlar elle toplanır, otomatik veri çekme kullanılmaz.
+
+---
+
+[Aysima Berçin](https://github.com/AysimaBercin) · [LinkedIn](https://www.linkedin.com/in/aysima-ber%C3%A7in-8356a3408/)

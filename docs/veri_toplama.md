@@ -1,6 +1,6 @@
 # İlan Toplama Rehberi
 
-Hedef: Türkiye'deki veri ve yapay zekâ pozisyonlarından **150-300 ilan**.
+Hedef: Türkiye'deki veri ve yapay zekâ pozisyonlarından **150-300 ilan**. İlk turda 43 ilan toplandı.
 
 ## Hangi ilanlar?
 
