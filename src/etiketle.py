@@ -3,6 +3,7 @@
 Çalıştırma:
     python src/etiketle.py            # rastgele 20 ilan
     python src/etiketle.py --adet 15
+    python src/etiketle.py --dil tr   # yalnızca Türkçe ilanlar
 
 Çıktı: data/etiketler/etiketler.csv (Excel'de açılır, ayırıcı noktalı virgül)
 
@@ -13,9 +14,11 @@ bakarsan onun hatalarını doğru sanabilirsin ve ölçüm anlamını yitirir.
 import argparse
 import csv
 import random
+import re
 import sys
 from pathlib import Path
 
+from beceriler import kucuk_harf
 from sema import IlanBilgisi
 
 KOK = Path(__file__).resolve().parent.parent
@@ -29,18 +32,39 @@ DENEME_ILANLARI = {"ilan_001", "ilan_002", "ilan_003"}
 ALANLAR = [a for a in IlanBilgisi.model_fields if a != "baslik"]
 
 
+TURKCE = {"ve", "ile", "için", "bir", "veya", "olan", "en", "olarak"}
+INGILIZCE = {"and", "the", "with", "for", "of", "to", "in", "or"}
+
+
+def dil_bul(metin: str) -> str:
+    """Sık geçen bağlaçları sayarak ilanın Türkçe mi İngilizce mi olduğunu bulur."""
+    kelimeler = re.findall(r"\w+", kucuk_harf(metin))
+    tr = sum(k in TURKCE for k in kelimeler)
+    en = sum(k in INGILIZCE for k in kelimeler)
+    return "tr" if tr > en else "en"
+
+
+def etiket_girilmis_mi() -> bool:
+    with ETIKET_CSV.open(encoding="utf-8-sig", newline="") as f:
+        return any((s.get(a) or "").strip() for s in csv.DictReader(f, delimiter=";") for a in ALANLAR)
+
+
 def main() -> None:
     ayristirici = argparse.ArgumentParser(description="Boş etiketleme tablosu hazırlar.")
     ayristirici.add_argument("--adet", type=int, default=20)
     ayristirici.add_argument("--tohum", type=int, default=42, help="aynı tohum aynı ilanları seçer")
+    ayristirici.add_argument("--dil", choices=["tr", "en"], help="yalnızca bu dildeki ilanlardan seç")
     secenekler = ayristirici.parse_args()
 
-    if ETIKET_CSV.exists():
-        sys.exit(f"{ETIKET_CSV} zaten var. Emeğin silinmesin diye üzerine yazılmadı.")
+    if ETIKET_CSV.exists() and etiket_girilmis_mi():
+        sys.exit(f"{ETIKET_CSV} içinde etiketler var. Emeğin silinmesin diye üzerine yazılmadı.")
 
     idler = sorted(d.stem for d in HAM_KLASOR.glob("*.txt") if d.stem not in DENEME_ILANLARI)
+    if secenekler.dil:
+        idler = [i for i in idler
+                 if dil_bul((HAM_KLASOR / f"{i}.txt").read_text(encoding="utf-8")) == secenekler.dil]
     if not idler:
-        sys.exit(f"{HAM_KLASOR} içinde ilan yok.")
+        sys.exit(f"{HAM_KLASOR} içinde uygun ilan yok.")
     secilen = sorted(random.Random(secenekler.tohum).sample(idler, min(secenekler.adet, len(idler))))
 
     ETIKET_CSV.parent.mkdir(parents=True, exist_ok=True)

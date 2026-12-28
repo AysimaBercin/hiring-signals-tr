@@ -36,3 +36,7 @@ Yalnızca ilanda açıkça yazan seviyeyi işaretle, deneyim yılından tahmin e
 | belirtilmemis | Sadece "uzman", "specialist" ya da "mühendis" yazıyorsa |
 
 `ilan_001`, `ilan_002` ve `ilan_003` ölçüme girmez, çünkü bu kurallar onların sonuçlarına bakılarak düzeltildi.
+
+## Yalnızca Türkçe ilanlar
+
+`python src/etiketle.py --dil tr` yalnızca Türkçe ilanları seçer. Bu durumda ölçülen doğruluk da yalnızca Türkçe ilanlar için geçerlidir; İngilizce ilanlar hakkında bir şey söylemez. Raporda ve README'de bunu belirt.

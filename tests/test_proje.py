@@ -115,3 +115,10 @@ def test_ctrl_c_kapatmaz_geri_donulur_yazim_hatasi_yakalanir(monkeypatch):
     c = etiket_gir.ilani_sor("Strong Python and PyTorch, 3+ years")
     assert (c["rol_kategorisi"], c["seviye"], c["min_deneyim_yil"]) == ("veri_bilimci", "junior", "3")
     assert c["zorunlu_beceriler"] == "Python, pytorch"
+
+
+def test_dil_bulunur():
+    from etiketle import dil_bul
+
+    assert dil_bul("Python ve SQL bilen, veri analizi için ekip arkadaşı") == "tr"
+    assert dil_bul("Experience with Python and SQL in the cloud") == "en"
