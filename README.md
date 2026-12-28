@@ -26,9 +26,9 @@ Ayrıntılar: [analiz](reports/analiz.md)
 
 | Alan | Etiketle uyum |
 |---|---|
-| Çalışma şekli, şehir, LLM geçiyor mu, İngilizce isteniyor mu | 10/10 |
-| Rol, seviye, deneyim yılı, eğitim | 9/10 |
-| Zorunlu beceriler (F1) | %88 |
+| Rol, deneyim yılı, çalışma şekli, şehir, LLM geçiyor mu, İngilizce isteniyor mu | 10/10 |
+| Seviye, eğitim | 9/10 |
+| Zorunlu beceriler (F1) | %87 |
 | Tercih sebebi beceriler (F1) | %96 |
 
 Farkların listesi: [doğruluk raporu](reports/dogruluk.md)
@@ -38,6 +38,7 @@ Farkların listesi: [doğruluk raporu](reports/dogruluk.md)
 - 10 ilan az: 10/10 sonucun %95 güven aralığı bile %72 ile %100 arasında.
 - Her fark modelin hatası değil. Örneğin `ilan_016`'da model "lead" demiş, etikette "belirtilmemiş" yazıyor; ilanda ise yönetici unvanı ve ekip yönetimi geçiyor.
 - Beceri adlarındaki yazım farkları ("QlikSense" / "Qlik Sense") sonuçlar görüldükten sonra eşleştirildi. Eşleştirmeden önce zorunlu becerilerde F1 %79'du.
+- "Tableau ya da Power BI" gibi birbirinin alternatifi olan araçlar ayrı ayrı sayıldı, bu yüzden bazı araçların payı gerçekte olduğundan yüksek görünebilir.
 - 43 ilan küçük bir örneklem ve yarısı yapay zekâ ilanı. Yalnızca 4 junior ilan var, bu yüzden junior deneyim sorusuna henüz cevap verilemiyor.
 
 <details>
@@ -47,7 +48,7 @@ This project collects data analyst, data scientist, data engineer and AI enginee
 
 The goals are to answer questions about the Turkish data & AI job market (which skills are most requested, how much experience "junior" roles really ask for, how common LLM skills are) and to **measure how accurately the LLM extracts this information** by comparing its output against labelled postings.
 
-**Results so far (43 postings):** Python (74%) and SQL (60%) are the most requested skills. On 10 labelled postings the model matched the labels in 9-10 of 10 cases on single-value fields, and scored 88% F1 on required skills. Only 2 of those labels are human-written; the other 8 were written by Claude Opus 5.6, so treat the accuracy as preliminary.
+**Results so far (43 postings):** Python (74%) and SQL (60%) are the most requested skills. On 10 labelled postings the model matched the labels in 9-10 of 10 cases on single-value fields, and scored 87% F1 on required skills. Only 2 of those labels are human-written; the other 8 were written by Claude Opus 5.6, so treat the accuracy as preliminary.
 
 Raw postings are not published for copyright reasons; only the extracted fields and aggregate results are shared.
 
