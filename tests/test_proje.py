@@ -85,6 +85,7 @@ def test_terminalden_etiket_girilir(tmp_path, monkeypatch):
     yol.write_text("ilan_id;" + ";".join(etiket_gir.ALANLAR) + "\nilan_005" + ";" * 10 + "\nilan_009" + ";" * 10 + "\n",
                    encoding="utf-8-sig")
     monkeypatch.setattr(etiket_gir, "ETIKET_CSV", yol)
+    monkeypatch.setattr(etiket_gir, "HAM_KLASOR", tmp_path)
     monkeypatch.setattr(etiket_gir.shutil, "which", lambda _: None)
     # 9 ve "iki" geçersiz, yeniden sorulmalı; ikinci ilanda çıkılıyor
     cevaplar = iter(["9", "1", "2", "iki", "", "1", "İstanbul", "3", "SQL, Python", "", "2", "1", "", "q"])
@@ -96,3 +97,21 @@ def test_terminalden_etiket_girilir(tmp_path, monkeypatch):
     e = etiketler["ilan_005"]
     assert (e["rol_kategorisi"], e["seviye"], e["min_deneyim_yil"]) == ("veri_analisti", "junior", None)
     assert e["zorunlu_beceriler"] == ["SQL", "Python"] and e["llm_genai_geciyor_mu"] is False
+
+
+def test_ctrl_c_kapatmaz_geri_donulur_yazim_hatasi_yakalanir(monkeypatch):
+    import etiket_gir
+
+    adimlar = iter(["1", "g", "2", KeyboardInterrupt, "2", "3", "1", "", "1", "Python, PyTorh", "d",
+                    "Python, pytorch", "", "1", "2"])
+
+    def sahte_input(_=""):
+        adim = next(adimlar)
+        if adim is KeyboardInterrupt:
+            raise adim
+        return adim
+
+    monkeypatch.setattr("builtins.input", sahte_input)
+    c = etiket_gir.ilani_sor("Strong Python and PyTorch, 3+ years")
+    assert (c["rol_kategorisi"], c["seviye"], c["min_deneyim_yil"]) == ("veri_bilimci", "junior", "3")
+    assert c["zorunlu_beceriler"] == "Python, pytorch"
